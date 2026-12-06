@@ -54,4 +54,3 @@ Pasal 94 Penutup: Penafsiran PKB berpegang pada perundang-undangan berlaku. PKB 
 
 Lampiran 1 Tambahan Uang Pesangon. Lampiran 2 Uang Pesangon, Uang Penghargaan Masa Kerja, Uang Penggantian Hak: Penggantian hak = cuti tahunan belum diambil dan belum gugur, biaya/ongkos pulang pekerja dan keluarga ke tempat diterima bekerja, penggantian perumahan serta pengobatan dan perawatan 15% dari uang pesangon dan/atau uang penghargaan masa kerja bagi yang memenuhi syarat, hal-hal lain ditetapkan dalam perjanjian kerja, peraturan perusahaan, atau PKB.
 `;
-`;
