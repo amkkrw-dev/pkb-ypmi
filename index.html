@@ -1,62 +1,71 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Katalog PKB YPMI</title>
+<title>PKB YPMI - Tanya Jawab</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f1f5f9;color:#1e293b;padding:0}
-header{background:#dc2626;color:#fff;padding:20px 16px 24px;position:sticky;top:0;z-index:10}
-header h1{margin:0;font-size:22px}
-header p{margin:6px 0 0;color:#fecaca;font-size:13px;line-height:1.5}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,sans-serif;background:#f8fafc;color:#1e293b}
+header{background:#dc2626;color:#fff;padding:22px 16px 18px} header h1{margin:0;font-size:21px} header p{margin:6px 0 0;color:#fecaca;font-size:13px;line-height:1.5}
 .wrap{max-width:720px;margin:auto;padding:16px}
-.search-box{background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 12px rgba(0,0,0,.08);margin-top:-14px;position:relative;z-index:11}
-.search-box input{width:100%;padding:14px 16px;border:1px solid #e2e8f0;border-radius:12px;font-size:16px;outline:none;background:#f8fafc}
-.search-box input:focus{border-color:#dc2626;background:#fff}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px;scrollbar-width:none}
-.chip{white-space:nowrap;background:#fff;border:1px solid #e2e8f0;padding:9px 14px;border-radius:99px;font-size:13px;cursor:pointer}
-.chip.active{background:#dc2626;color:#fff;border-color:#dc2626}
-.info{color:#64748b;font-size:13px;margin:8px 4px}
-.card{background:#fff;border-radius:18px;padding:20px;margin-top:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);line-height:1.8}
-.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.pasal-num{background:#fef2f2;color:#dc2626;font-weight:800;font-size:12px;padding:6px 10px;border-radius:99px}
-.card h2{margin:10px 0 4px;font-size:18px;line-height:1.4}
-.card .isi{font-size:15px;color:#334155;white-space:pre-line}
-.card .isi p{margin:0 0 10px}
-mark{background:#fef08a;padding:1px 4px;border-radius:4px}
-.sanksi{margin-top:16px;background:#fef2f2;border-left:4px solid #dc2626;padding:12px 14px;border-radius:8px;font-size:13px;line-height:1.6}
-.btn-lihat{margin-top:14px;width:100%;padding:12px;border:1px solid #e2e8f0;background:#f8fafc;border-radius:12px;font-weight:700;cursor:pointer}
-.empty{text-align:center;color:#94a3b8;padding:40px 20px;line-height:1.6}
+.hero{background:#fff;border-radius:20px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.06)} .hero h2{margin:0 0 6px;font-size:19px} .hero p{margin:0;color:#64748b;font-size:14px;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.menu{background:#fff;border-radius:16px;padding:16px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.05);border:1px solid #f1f5f9}
+.menu b{display:block;font-size:15px;margin-top:8px} .menu span{font-size:12px;color:#64748b;line-height:1.4;display:block;margin-top:3px}
+.big{grid-column:span 2;background:#111827;color:#fff} .big span{color:#cbd5e1}
+.search{margin-top:14px;background:#fff;border-radius:14px;padding:12px;display:flex;gap:8px} .search input{flex:1;border:0;outline:none;font-size:15px;background:transparent}
+.card{background:#fff;border-radius:18px;padding:20px;margin-top:14px;line-height:1.8;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.badge{display:inline-block;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:800} .no{background:#fee2e2;color:#991b1b} .yes{background:#dcfce7;color:#166534} .warn{background:#fef9c3;color:#854d0e}
+.jawab{font-size:17px;font-weight:700;line-height:1.5;margin:12px 0 8px} .isi{font-size:14px;color:#475569;white-space:pre-line}
+.pasal-box{margin-top:14px;background:#f8fafc;border-radius:12px;padding:14px;font-size:13px;line-height:1.7} .pasal-box b{color:#dc2626}
+.btn{width:100%;padding:13px;border-radius:12px;border:0;background:#dc2626;color:#fff;font-weight:700;margin-top:14px;cursor:pointer} .btn2{background:#e2e8f0;color:#111827}
+.back{font-size:13px;color:#dc2626;font-weight:700;cursor:pointer;margin-bottom:10px}
+.chip{display:inline-block;background:#f1f5f9;padding:8px 12px;border-radius:99px;font-size:12px;margin:4px 4px 0 0;cursor:pointer}
 </style></head><body>
-<header><h1>📕 Katalog PKB YPMI</h1><p>PT Yamaha Motor Parts Mfg Indonesia<br>Periode 1 Jan 2026 - 31 Des 2027</p></header>
-<div class="wrap">
-<div class="search-box"><input id="q" placeholder="🔍 Cari pasal... misal: jual, cuti, lembur" oninput="cari()"></div>
-<div class="chips" id="chips"></div>
-<div class="info" id="info"></div>
-<div id="hasil"></div>
-</div>
+<header><h1>📕 PKB YPMI</h1><p>Yamaha Motor Parts • 2026 - 2027<br>Gak perlu hafal pasal, tinggal klik masalahnya.</p></header>
+<div class="wrap" id="app"></div>
 <script>
-let DATA=[], aktif='Semua';
-let KAT=[
- ['Semua',''],['🛒 Jual / Dagangan','jual'],['⏰ Terlambat / Mangkir','terlambat'],['🌴 Cuti','cuti'],['💰 Lembur','lembur'],['⚠️ Sanksi','sanksi'],['🚫 PHK','PHK'],['👕 Seragam','seragam'],['🔄 Shift','shift']
-];
-document.getElementById('chips').innerHTML=KAT.map((k,i)=>`<div class="chip ${i==0?'active':''}" onclick="pilihKat(${i},'${k[1]}')">${k[0]}</div>`).join('');
-function pilihKat(i,q){ aktif=KAT[i][0]; document.querySelectorAll('.chip').forEach((c,idx)=>c.classList.toggle('active',idx==i)); document.getElementById('q').value=q; cari(); }
-fetch('data.json').then(r=>r.json()).then(j=>{DATA=j;cari();});
+let DATA=[];
+fetch('data.json').then(r=>r.json()).then(j=>{DATA=j;home()});
+function get(n){ let d=DATA.find(x=>x.pasal==n); return d? d.isi.slice(0,900) : 'Pasal belum ketemu di data.'; }
+function home(){
+ document.getElementById('app').innerHTML=`
+ <div class="hero"><h2>Halo, ada masalah apa hari ini? 👋</h2><p>Pilih salah satu, nanti aku jelasin boleh / tidak + pasal-nya. Bukan cuma find kayak di Word.</p>
+ <div class="search"><span>🔍</span><input id="q" placeholder="Tanya bebas... misal: jualan" oninput="cari()"></div>
+ <div><span class="chip" onclick="setQ('jual')">jualan di pabrik</span><span class="chip" onclick="setQ('terlambat')">terlambat</span><span class="chip" onclick="setQ('cuti')">cuti</span><span class="chip" onclick="setQ('lembur')">lembur</span></div>
+ <div id="hasilCari"></div></div>
+ <div class="grid">
+  <div class="menu" onclick="show('jual')"><div style="font-size:28px">🛒</div><b>Jualan di Pabrik</b><span>Boleh gak bawa dagangan?</span></div>
+  <div class="menu" onclick="show('terlambat')"><div style="font-size:28px">⏰</div><b>Terlambat / Mangkir</b><span>Dipotong berapa? Di-SP?</span></div>
+  <div class="menu" onclick="show('cuti')"><div style="font-size:28px">🌴</div><b>Cuti Tahunan</b><span>Berapa hari? Cara ngajuin?</span></div>
+  <div class="menu" onclick="show('lembur')"><div style="font-size:28px">💰</div><b>Lembur</b><span>Hitungannya gimana?</span></div>
+  <div class="menu" onclick="show('seragam')"><div style="font-size:28px">👕</div><b>Seragam & HP</b><span>Aturan di area pabrik</span></div>
+  <div class="menu" onclick="show('sanksi')"><div style="font-size:28px">⚠️</div><b>Sanksi & PHK</b><span>Teguran 1, 2, 3 sampai PHK</span></div>
+  <div class="menu big" onclick="show('all')"><div style="font-size:28px">📚</div><b>Lihat Semua 72 Pasal</b><span>Buat pengurus yang mau baca lengkap kayak buku</span></div>
+ </div>`;
+}
+function setQ(v){document.getElementById('q').value=v;cari()}
 function cari(){
- let q=document.getElementById('q').value.toLowerCase().trim();
- let list=DATA.filter(d=>!q || d.isi.toLowerCase().includes(q) || d.judul.toLowerCase().includes(q));
- let extra=[];
- if(['jual','dagangan'].some(k=>q.includes(k))) extra=DATA.filter(d=>[78,80,81,82].includes(d.pasal));
- if(['terlambat','mangkir'].some(k=>q.includes(k))) extra=DATA.filter(d=>[37,40,74,75,80,81].includes(d.pasal));
- let gabung=[...list, ...extra.filter(e=>!list.includes(e))];
- document.getElementById('info').innerHTML = q ? `Ditemukan <b>${gabung.length} pasal</b> • "${q}"` : `Total <b>${DATA.length} pasal</b> • Geser kategori di atas`;
- if(!gabung.length){ document.getElementById('hasil').innerHTML=`<div class="empty">😕 Gak ketemu.<br>Coba kata lain, misal: <b>cuti, lembur, terlambat</b></div>`; return; }
- document.getElementById('hasil').innerHTML=gabung.slice(0,20).map(d=>{
-   let isi=d.isi;
-   // Bikin paragraf lebih lega: tiap nomor jadi baris baru
-   isi=isi.replace(/(\d\.)/g,'\n$1');
-   if(q){ let re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'); isi=isi.replace(re,'<mark>$1</mark>'); }
-   let pendek=isi.length>600 ? isi.slice(0,600)+'...' : isi;
-   let sanksi = [80,81,82].includes(d.pasal) ? `<div class="sanksi">⚠️ <b>PASAL SANKSI</b><br>Ini pasal yang ngatur hukuman / teguran-nya. Baca sampai habis ya.</div>` : '';
-   return `<div class="card"><div class="top"><span class="pasal-num">PASAL ${d.pasal}</span><span style="font-size:12px;color:#94a3b8">PKB 2026</span></div><h2>${d.judul}</h2><div class="isi">${pendek}</div>${sanksi}<button class="btn-lihat" onclick="this.previousElementSibling.style.display='none'; this.parentElement.querySelector('.isi').innerHTML=\`${isi.replace(/`/g,'')}\`; this.remove()">Lihat Selengkapnya ↓</button></div>`;
- }).join('');
+ let q=document.getElementById('q').value.toLowerCase().trim(); if(!q){document.getElementById('hasilCari').innerHTML='';return;}
+ let list=DATA.filter(d=>d.isi.toLowerCase().includes(q)||d.judul.toLowerCase().includes(q)).slice(0,3);
+ document.getElementById('hasilCari').innerHTML=list.map(d=>`<div style="margin-top:12px;background:#f8fafc;padding:12px;border-radius:12px;cursor:pointer" onclick="showDetail(${d.pasal})"><b>Pasal ${d.pasal} - ${d.judul}</b><div style="font-size:12px;color:#64748b">${d.isi.slice(0,120)}...</div></div>`).join('') || '<div style="margin-top:10px;font-size:13px;color:#94a3b8">Gak ketemu, coba kata lain.</div>';
+}
+function show(k){
+ if(k=='all'){ listSemua(); return; }
+ let M={
+  jual:{icon:'🛒',judul:'Jualan di Pabrik',badge:'no',badgeTxt:'⛔ TIDAK BOLEH',jawab:'Tidak boleh bawa barang dagangan ke dalam pabrik, kecuali buat Koperasi Karyawan.',alasan:'Kamu gak boleh bawa barang dagangan, katalog / brosur, baik fisik maupun digital, buat jual-beli di lingkungan perusahaan. Satu-satunya pengecualian cuma kegiatan Koperasi Karyawan.',pasal:[78,81,82]},
+  terlambat:{icon:'⏰',judul:'Terlambat / Mangkir',badge:'warn',badgeTxt:'⚠️ KENA POTONG + SP',jawab:'Terlambat dipotong upah sesuai jam-nya, kalau sering bisa kena teguran sampai PHK.',alasan:'Mangkir itu didefinisikan tidak hadir tanpa pemberitahuan tertulis / telepon ke atasan. Kalau sering telat / pulang awal / mangkir, masuk ke pelanggaran disiplin. Lihat Pasal 37 untuk potongan upahnya.',pasal:[37,74,75,81]},
+  cuti:{icon:'🌴',judul:'Cuti Tahunan',badge:'yes',badgeTxt:'✅ HAK PEKERJA',jawab:'Pekerja berhak cuti tahunan, tapi harus ngajuin & diatur jadwalnya biar produksi gak terganggu.',alasan:'Cuti bisa dipindah / ditunda sesuai ketentuan. Jangan mendadak, ajukan sesuai prosedur di Pasal 30-32.',pasal:[30,31,32]},
+  lembur:{icon:'💰',judul:'Kerja Lembur',badge:'warn',badgeTxt:'💰 DIBAYAR SESUAI HITUNGAN',jawab:'Lembur itu kerja di luar jam kerja / hari libur, dan harus dihitung sesuai Pasal 29.',alasan:'Jangan mau lembur tapi dibayar asal-asalan. Hitungannya udah diatur di Pasal 28-29.',pasal:[28,29]},
+  seragam:{icon:'👕',judul:'Seragam, HP & Barang Pribadi',badge:'warn',badgeTxt:'📵 ADA ATURANNYA',jawab:'HP / headset dilarang di area pabrik pas jam kerja, kecuali izin Manager.',alasan:'Seragam gak boleh diganti sembarangan, kamera / USB pribadi juga dilarang dibawa ke tempat kerja kalau gak ada kaitannya sama kerjaan.',pasal:[78]},
+  sanksi:{icon:'⚠️',judul:'Sanksi & PHK',badge:'no',badgeTxt:'⛔ JENJANG SANKSI',jawab:'Sanksi itu bertahap: Teguran -> SP -> Skorsing -> PHK. Gak langsung PHK untuk pelanggaran ringan.',alasan:'Tata cara pemberian sanksi & masa berlakunya ada di Pasal 80. Pelanggaran berat yang langsung PHK ada di Pasal 82.',pasal:[80,81,82,83]},
+ };
+ let d=M[k];
+ document.getElementById('app').innerHTML=`<div class="back" onclick="home()">← Kembali ke Beranda</div>
+ <div class="card"><div style="font-size:32px">${d.icon}</div><h2 style="margin:8px 0 0">${d.judul}</h2><span class="badge ${d.badge}">${d.badgeTxt}</span><div class="jawab">${d.jawab}</div><div class="isi">${d.alasan}</div>
+ ${d.pasal.map(n=>`<div class="pasal-box"><b>📄 Pasal ${n}</b><div>${get(n)}</div></div>`).join('')}
+ <button class="btn" onclick="home()">Cek Masalah Lain</button></div>`;
+ window.scrollTo(0,0);
+}
+function showDetail(n){ let d=DATA.find(x=>x.pasal==n); document.getElementById('app').innerHTML=`<div class="back" onclick="home()">← Kembali</div><div class="card"><span class="badge warn">PASAL ${d.pasal}</span><h2>${d.judul}</h2><div class="isi">${d.isi}</div><button class="btn btn2" onclick="home()">Kembali</button></div>`; window.scrollTo(0,0); }
+function listSemua(){
+ document.getElementById('app').innerHTML=`<div class="back" onclick="home()">← Kembali</div><h2 style="margin:0">Semua Pasal (${DATA.length})</h2>`+DATA.map(d=>`<div class="card" style="cursor:pointer;padding:16px" onclick="showDetail(${d.pasal})"><b>Pasal ${d.pasal} - ${d.judul}</b><div style="font-size:13px;color:#64748b">${d.isi.slice(0,140)}...</div><div style="font-size:12px;color:#dc2626;font-weight:700;margin-top:6px">Baca →</div></div>`).join('');
+ window.scrollTo(0,0);
 }
 </script></body></html>
