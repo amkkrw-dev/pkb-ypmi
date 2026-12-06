@@ -8,7 +8,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${process.env.GEMINI_API_KEY}`, {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${process.env.GEMINI_API_KEY}`, {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({contents: [{parts: [{text: `Kamu adalah asisten AI untuk website PKB YPMI. Jawab singkat, ramah, bahasa Indonesia. Pertanyaan: ${message}`}]}]})
