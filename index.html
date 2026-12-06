@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Katalog PKB YPMI 2026-2027</title>
+<style>*{box-sizing:border-box;font-family:sans-serif}body{margin:0;background:#0f172a;color:#fff;padding:14px}header{background:#dc2626;padding:14px;border-radius:12px}input{width:100%;padding:14px;border-radius:10px;border:0;margin-top:12px;font-size:16px;background:#1e293b;color:#fff}.chip{display:inline-block;background:#334155;padding:6px 10px;border-radius:99px;font-size:12px;margin:4px 4px 0 0;cursor:pointer}.card{background:#1e293b;border-radius:14px;padding:14px;margin-top:12px;white-space:pre-line;line-height:1.6;font-size:14px}mark{background:#facc15;color:#000;padding:0 3px;border-radius:3px}.sanksi{background:#7f1d1d;border:1px solid #ef4444;border-radius:10px;padding:10px;margin-top:10px}</style></head><body>
+<header><h2 style="margin:0">📕 Katalog PKB YPMI</h2><p style="margin:4px 0 0;color:#fecaca;font-size:13px">Periode 1 Jan 2026 - 31 Des 2027 • PT Yamaha Motor Parts Manufacturing Indonesia & SPAMK-FSPMI</p></header>
+<input id="q" placeholder="🔍 Cari... contoh: jual, terlambat, cuti, lembur, PHK, sanksi" oninput="cari()">
+<div><span class="chip" onclick="setQ('jual')">jual / dagangan</span><span class="chip" onclick="setQ('terlambat')">terlambat</span><span class="chip" onclick="setQ('cuti')">cuti</span><span class="chip" onclick="setQ('lembur')">lembur</span><span class="chip" onclick="setQ('sanksi')">sanksi</span><span class="chip" onclick="setQ('PHK')">PHK</span><span class="chip" onclick="setQ('mangkir')">mangkir</span><span class="chip" onclick="setQ('seragam')">seragam</span></div>
+<div id="info" style="margin-top:12px;color:#94a3b8;font-size:13px"></div>
+<div id="hasil"></div>
+<script>
+let DATA=[];
+fetch('data.json').then(r=>r.json()).then(j=>{DATA=j;document.getElementById('info').innerHTML='Total '+DATA.length+' Pasal siap dicari. Ketik kata kunci di atas.';cari()});
+function setQ(v){document.getElementById('q').value=v;cari()}
+function cari(){
+ let q=document.getElementById('q').value.toLowerCase().trim();
+ let list=DATA;
+ if(q){ list=DATA.filter(d=>(d.isi.toLowerCase().includes(q)||d.judul.toLowerCase().includes(q))); }
+ let extra=[];
+ if(q && ['jual','dagangan','dilarang','larangan'].some(k=>q.includes(k))){ extra=DATA.filter(d=>[78,80,81,82].includes(d.pasal)); }
+ if(q && ['terlambat','mangkir','tidak hadir'].some(k=>q.includes(k))){ extra=DATA.filter(d=>[37,40,74,75,80,81].includes(d.pasal)); }
+ let gabung=[...list, ...extra.filter(e=>!list.includes(e))];
+ document.getElementById('info').innerHTML = q ? `Ditemukan <b>${gabung.length} pasal</b> untuk "<b>${q}</b>"` : `Menampilkan semua ${DATA.length} pasal`;
+ document.getElementById('hasil').innerHTML=gabung.slice(0,20).map(d=>{
+   let isi=d.isi;
+   if(q){ let re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'); isi=isi.replace(re,'<mark>$1</mark>'); }
+   let sanksiBox='';
+   if([80,81,82].includes(d.pasal)) sanksiBox='<div class="sanksi">⚠️ <b>PASAL SANKSI</b> - Baca ini untuk tau hukuman / teguran-nya</div>';
+   return `<div class="card"><b style="color:#facc15;font-size:16px">Pasal ${d.pasal} - ${d.judul}</b>${sanksiBox}<div style="margin-top:8px">${isi}</div></div>`;
+ }).join('');
+}
+</script></body></html>
