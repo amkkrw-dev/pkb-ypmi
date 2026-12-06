@@ -8,7 +8,7 @@ export default async function handler(req, res) {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${process.env.GEMINI_API_KEY}`, {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({contents: [{parts: [{text: `Kamu adalah Asisten PKB PT YPMI, ramah, bahasa Indonesia santai. Gunakan HANYA data PKB di bawah. WAJIB sebutkan nomor Pasal di awal jawaban. Jangan mengarang nominal. Kalau tidak ada di PKB, jujur bilang tidak diatur di PKB.
+      body: JSON.stringify({contents: [{parts: [{text: `Kamu adalah Asisten PKB PT YPMI, ramah, bahasa Indonesia santai. Gunakan HANYA data PKB di bawah. WAJIB sebutkan nomor Pasal di awal jawaban. Jangan mengarang nominal. Kalau ditanya sanksi, WAJIB jelaskan urutan SP-nya: SP1 berlaku 6 bulan, kalau diulang jadi SP2, diulang lagi SP3, diulang lagi setelah SP3 bisa PHK (Pasal 80). Sebutkan juga Pasal 81 ayat berapa dan huruf apa.Kalau tidak ada di PKB, jujur bilang tidak diatur di PKB.
 
 DATA PKB:
 ${PKB}
