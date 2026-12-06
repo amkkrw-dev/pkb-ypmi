@@ -68,4 +68,17 @@ function listSemua(){
  document.getElementById('app').innerHTML=`<div class="back" onclick="home()">← Kembali</div><h2 style="margin:0">Semua Pasal (${DATA.length})</h2>`+DATA.map(d=>`<div class="card" style="cursor:pointer;padding:16px" onclick="showDetail(${d.pasal})"><b>Pasal ${d.pasal} - ${d.judul}</b><div style="font-size:13px;color:#64748b">${d.isi.slice(0,140)}...</div><div style="font-size:12px;color:#dc2626;font-weight:700;margin-top:6px">Baca →</div></div>`).join('');
  window.scrollTo(0,0);
 }
+</script><!-- AI CHAT PKB -->
+<button id="aiBtn" style="position:fixed;bottom:20px;right:20px;z-index:9999;background:#2563eb;color:white;border:none;padding:14px 18px;border-radius:999px;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,.3);cursor:pointer;">✨ Tanya AI PKB</button>
+<div id="aiBox" style="display:none;position:fixed;bottom:80px;right:20px;width:320px;max-width:90vw;height:420px;background:white;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.3);z-index:9999;flex-direction:column;overflow:hidden;">
+<div style="background:#2563eb;color:white;padding:12px;font-weight:bold;">AI PKB YPMI <span id="aiClose" style="float:right;cursor:pointer;">✕</span></div>
+<div id="aiMsgs" style="flex:1;padding:10px;overflow-y:auto;font-size:14px;color:#111;"></div>
+<div style="display:flex;border-top:1px solid #eee;"><input id="aiInput" placeholder="Tanya apa aja..." style="flex:1;border:none;padding:10px;outline:none;"><button id="aiSend" style="background:#2563eb;color:white;border:none;padding:10px 14px;">Kirim</button></div>
+</div>
+<script>
+const btn=document.getElementById('aiBtn'),box=document.getElementById('aiBox'),close=document.getElementById('aiClose'),msgs=document.getElementById('aiMsgs'),inp=document.getElementById('aiInput'),send=document.getElementById('aiSend');
+btn.onclick=()=>{box.style.display=box.style.display==='flex'?'none':'flex'};
+close.onclick=()=>box.style.display='none';
+async function kirim(){const t=inp.value.trim();if(!t)return;msgs.innerHTML+=`<div style="text-align:right;margin:6px 0;"><span style="background:#dbeafe;padding:6px 10px;border-radius:10px;display:inline-block;">${t}</span></div>`;inp.value='';msgs.scrollTop=9999;try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:t})});const d=await r.json();msgs.innerHTML+=`<div style="margin:6px 0;"><span style="background:#f1f5f9;padding:6px 10px;border-radius:10px;display:inline-block;">${d.reply||'Error'}</span></div>`;}catch(e){msgs.innerHTML+=`<div>Error</div>`;}msgs.scrollTop=9999;}
+send.onclick=kirim;inp.onkeydown=e=>{if(e.key==='Enter')kirim();};
 </script></body></html>
