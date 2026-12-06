@@ -5,74 +5,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Asisten PKB PT YPMI</title>
 <style>
-  body{font-family:Arial,sans-serif;background:#f0f2f5;margin:0;display:flex;flex-direction:column;height:100vh}
-  header{background:#0b5ed7;color:#fff;padding:14px;text-align:center;font-weight:bold;font-size:18px}
-  #chat{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-  .msg{max-width:85%;padding:10px 12px;border-radius:12px;font-size:15px;line-height:1.5;white-space:pre-wrap}
-  .user{background:#0b5ed7;color:#fff;align-self:flex-end}
-  .ai{background:#fff;color:#222;align-self:flex-start;box-shadow:0 1px 3px rgba(0,0,0,.1)}
-  .speakBtn{border:none;background:none;cursor:pointer;font-size:18px;margin-top:4px}
-  #inputBar{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid #ddd;align-items:center}
-  #chatInput{flex:1;padding:12px;border:1px solid #ccc;border-radius:20px;font-size:15px;outline:none}
-  #micBtn,#sendBtn{border:none;cursor:pointer;border-radius:50%;width:46px;height:46px;font-size:20px}
-  #micBtn{background:#eee}
-  #micBtn.rec{ background:#ff5252; color:#fff; }
-  #sendBtn{background:#0b5ed7;color:#fff}
+body{font-family:Arial,sans-serif;background:#f0f2f5;margin:0;padding:0;padding-bottom:80px}
+header{background:#0b5ed7;color:#fff;padding:14px;text-align:center;font-weight:bold;font-size:18px;position:fixed;top:0;left:0;right:0;z-index:10}
+#chat{padding:70px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 12px;border-radius:12px;font-size:15px;line-height:1.5;white-space:pre-wrap}
+.user{background:#0b5ed7;color:#fff;align-self:flex-end}
+.ai{background:#fff;align-self:flex-start;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.speakBtn{border:none;background:none;cursor:pointer;font-size:15px;text-align:left}
+#inputBar{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid #ddd;align-items:center;position:fixed;bottom:0;left:0;right:0;z-index:10}
+#chatInput{flex:1;padding:12px;border:1px solid #ccc;border-radius:20px;font-size:15px;outline:none}
+#micBtn,#sendBtn{border:none;cursor:pointer;border-radius:50%;width:46px;height:46px;font-size:20px;flex-shrink:0}
+#micBtn{background:#eee}
+#micBtn.rec{background:#ff5252;color:#fff}
+#sendBtn{background:#0b5ed7;color:#fff}
 </style>
 </head>
 <body>
 <header>Asisten PKB PT YPMI</header>
 <div id="chat"></div>
 <div id="inputBar">
-  <input id="chatInput" placeholder="Tanya apa aja soal PKB... atau pencet mic" autocomplete="off">
-  <button id="micBtn" title="Ngomong">🎤</button>
-  <button id="sendBtn">➤</button>
+<input id="chatInput" placeholder="Tanya apa aja soal PKB...">
+<button id="micBtn">🎤</button>
+<button id="sendBtn">➤</button>
 </div>
-
 <script>
-const chatEl = document.getElementById('chat');
-const inputEl = document.getElementById('chatInput');
-const micBtn = document.getElementById('micBtn');
-const sendBtn = document.getElementById('sendBtn');
-
-function addMsg(text, who) {
-  text = text.replace(/\*\*/g, '').replace(/\*/g, '').replace(/#/g, '');
-  const div = document.createElement('div');
-  div.className = 'msg ' + who;
-  div.textContent = text;
-  chatEl.appendChild(div);
-  if (who === 'ai') {
-    const btn = document.createElement('button');
-    btn.className = 'speakBtn';
-    btn.textContent = '🔊 Dengarkan';
-    btn.onclick = () => {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'id-ID';
-      u.rate = 1;
-      speechSynthesis.speak(u);
-    };
-    chatEl.appendChild(btn);
-  }
-  chatEl.scrollTop = chatEl.scrollHeight;
+const chatEl=document.getElementById('chat');
+const inputEl=document.getElementById('chatInput');
+const micBtn=document.getElementById('micBtn');
+const sendBtn=document.getElementById('sendBtn');
+function addMsg(text,who){
+text=text.replace(/\*\*/g,'').replace(/\*/g,'').replace(/#/g,'');
+const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chatEl.appendChild(d);
+if(who==='ai'){const b=document.createElement('button');b.className='speakBtn';b.textContent='🔊 Dengarkan';b.onclick=()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='id-ID';speechSynthesis.speak(u);};chatEl.appendChild(b);}
+window.scrollTo(0,document.body.scrollHeight);
 }
-
-async function send() {
-  const text = inputEl.value.trim();
-  if (!text) return;
-  addMsg(text, 'user');
-  inputEl.value = '';
-  try {
-    const res = await fetch('/api/chat', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({message: text})
-    });
-    const data = await res.json();
-    addMsg(data.reply || 'Maaf, belum ada jawaban', 'ai');
-  } catch(e) {
-    addMsg('Koneksi error, coba lagi', 'ai');
-  }
+async function send(){
+const t=inputEl.value.trim();if(!t)return;addMsg(t,'user');inputEl.value='';
+try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:t})});const data=await r.json();addMsg(data.reply||'Maaf belum ada jawaban','ai');}catch(e){addMsg('Koneksi error, coba lagi','ai');}
 }
-
-send
+sendBtn.onclick=send;
+inputEl.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+let rec=null;
+if('webkitSpeechRecognition' in window||'SpeechRecognition' in window){
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;rec=new SR();rec.lang='id-ID';
+rec.onresult=(e)=>{inputEl.value=e.results[0][0].transcript;send();};
+rec.onend=()=>micBtn.classList.remove('rec');
+micBtn.onclick=()=>{micBtn.classList.add('rec');try{rec.start();}catch(err){}};
+}else{micBtn.onclick=()=>alert('Pakai Google Chrome biar mic jalan');}
+</script>
+</body>
+</html>
